@@ -1,0 +1,19 @@
+name: Test runner
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  test-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Disk Usage
+        run: |
+          df -h /
+          du -sh /* 2>/dev/null | sort -hr | head -10
+          uname -m  # Bonus: Confirms x64 vs. aarch64
