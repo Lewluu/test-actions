@@ -10,10 +10,9 @@ on:
 
 jobs:
   test-runner:
-    runs-on: ubuntu-latest
+    runs-on: noos-runner-xilinx
     steps:
-      - name: Check Disk Usage
-        run: |
-          df -h /
-          du -sh /* 2>/dev/null | sort -hr | head -10
-          uname -m  # Bonus: Confirms x64 vs. aarch64
+	- name: Test hello
+	  shell: sh
+	  run: |
+		echo "Hello from runner!"
